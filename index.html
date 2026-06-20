@@ -1,0 +1,958 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Coach Avatar — Everyday Athlete Academy</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#14181D; --surface:#1B2128; --surface-2:#232C35; --surface-3:#2A343E;
+    --line:#2F3A45; --chalk:#F0EDE4; --muted:#8A97A4; --muted-dim:#5E6B77;
+    --emerging:#7C8A99; --everyday:#3FA383; --elite:#F2C14E; --low:#C8553D;
+    --shadow:0 18px 40px -22px rgba(0,0,0,.8);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--ink);color:var(--chalk);font-family:'Inter',system-ui,sans-serif;line-height:1.55;-webkit-font-smoothing:antialiased;padding-bottom:5rem}
+  .wrap{max-width:900px;margin:0 auto;padding:0 1.25rem}
+
+  /* HERO */
+  header.hero{padding:3.5rem 0 2rem;border-bottom:1px solid var(--line)}
+  .eyebrow{font-family:'Space Mono',monospace;font-size:.72rem;letter-spacing:.28em;text-transform:uppercase;color:var(--elite);margin-bottom:1rem}
+  h1{font-family:'Anton',sans-serif;font-weight:400;font-size:clamp(2.6rem,9vw,4.6rem);line-height:.92;text-transform:uppercase}
+  h1 .dim{color:var(--muted-dim)}
+  .lede{margin-top:1.35rem;max-width:48ch;color:var(--muted);font-size:1.02rem}
+  .lede strong{color:var(--chalk);font-weight:600}
+  .spine{margin-top:1.75rem;padding:1rem 1.15rem;background:var(--surface);border:1px solid var(--line);border-left:3px solid var(--elite);border-radius:4px;font-size:.95rem}
+  .spine b{color:var(--elite)}
+
+  /* SCOREBOARD */
+  .scoreboard{position:sticky;top:0;z-index:30;background:rgba(20,24,29,.93);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);margin-top:2rem}
+  .sb-inner{max-width:900px;margin:0 auto;padding:.7rem 1.25rem;display:flex;align-items:center;gap:1rem}
+  .rating-badge{font-family:'Anton',sans-serif;font-size:2.5rem;line-height:1;min-width:2.7ch;text-align:center;color:var(--muted-dim);transition:color .35s ease}
+  .sb-meta{flex:1;min-width:0}
+  .sb-label{font-family:'Space Mono',monospace;font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+  .sb-verdict{font-size:1.05rem;font-weight:600;margin-top:.1rem;transition:color .35s ease}
+  .sb-progress{font-family:'Space Mono',monospace;font-size:.72rem;color:var(--muted-dim);text-align:right;white-space:nowrap}
+
+  .section-head{margin:3rem 0 1.25rem;display:flex;align-items:baseline;gap:.75rem}
+  .section-head .n{font-family:'Space Mono',monospace;color:var(--elite);font-size:.8rem;letter-spacing:.1em}
+  .section-head h2{font-family:'Anton',sans-serif;font-weight:400;font-size:1.5rem;text-transform:uppercase}
+  .intro-note{color:var(--muted);font-size:.92rem;margin:-.6rem 0 1.5rem;max-width:62ch}
+
+  /* PILLAR */
+  .pillar{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:1.4rem 1.4rem 1.5rem;margin-bottom:1.1rem;box-shadow:var(--shadow)}
+  .pillar-top{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap}
+  .pillar-num{font-family:'Anton',sans-serif;font-size:1.3rem;color:var(--muted-dim);min-width:1.6ch}
+  .pillar-name{font-family:'Anton',sans-serif;font-weight:400;font-size:1.35rem;text-transform:uppercase}
+  .pillar-score{margin-left:auto;display:flex;align-items:center;gap:.5rem}
+  .pillar-score .ps-num{font-family:'Anton',sans-serif;font-size:1.5rem;color:var(--muted-dim);min-width:2.6ch;text-align:right;transition:color .35s}
+  .pillar-score .ps-lab{font-family:'Space Mono',monospace;font-size:.62rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted-dim);line-height:1.2;text-align:right}
+  .pillar-def{color:var(--muted);font-size:.92rem;margin:.5rem 0 .4rem;max-width:64ch}
+
+  details.detail{margin:.4rem 0 1.1rem;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  details.detail summary{cursor:pointer;list-style:none;padding:.7rem 0;font-family:'Space Mono',monospace;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--elite);display:flex;align-items:center;gap:.5rem}
+  details.detail summary::-webkit-details-marker{display:none}
+  details.detail summary::before{content:'+';font-size:1rem;line-height:1}
+  details.detail[open] summary::before{content:'–'}
+  .detail-body{padding:.2rem 0 1rem}
+  .detail-body .d-block{margin-bottom:.9rem}
+  .detail-body .d-h{font-family:'Space Mono',monospace;font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:.25rem}
+  .detail-body p{font-size:.88rem;color:var(--chalk);max-width:64ch}
+  .detail-body ul{list-style:none;margin-top:.3rem}
+  .detail-body li{font-size:.86rem;color:var(--muted);padding-left:1.1rem;position:relative;margin-bottom:.2rem}
+  .detail-body li::before{content:'→';position:absolute;left:0;color:var(--elite)}
+
+  /* COMPONENT */
+  .components{display:flex;flex-direction:column;gap:.9rem}
+  .comp{background:var(--surface-2);border:1px solid var(--line);border-radius:6px;padding:.9rem 1rem}
+  .comp-head{display:flex;align-items:baseline;gap:.5rem;flex-wrap:wrap;margin-bottom:.7rem}
+  .comp-name{font-weight:600;font-size:.95rem}
+  .comp-q{color:var(--muted);font-size:.82rem;font-style:italic}
+  .comp-gap{margin-left:auto;font-family:'Space Mono',monospace;font-size:.62rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted-dim);white-space:nowrap}
+  .tiers{display:grid;gap:.5rem}
+  @media(min-width:680px){.tiers{grid-template-columns:1fr 1fr 1fr}}
+  .tier{text-align:left;cursor:pointer;background:var(--surface-3);border:1px solid var(--line);border-radius:5px;padding:.7rem .8rem;color:var(--chalk);font:inherit;transition:border-color .16s,background .16s,transform .1s;display:flex;flex-direction:column;gap:.35rem}
+  .tier:hover{transform:translateY(-2px)}
+  .tier:focus-visible{outline:2px solid var(--elite);outline-offset:2px}
+  .tier-label{font-family:'Space Mono',monospace;font-size:.66rem;letter-spacing:.12em;text-transform:uppercase;display:flex;align-items:center;gap:.4rem;color:var(--muted)}
+  .dot{width:8px;height:8px;border-radius:50%;flex:none}
+  .tier[data-tier="emerging"] .dot{background:var(--emerging)}
+  .tier[data-tier="everyday"] .dot{background:var(--everyday)}
+  .tier[data-tier="elite"] .dot{background:var(--elite)}
+  .tier-text{font-size:.8rem;line-height:1.42;color:var(--muted)}
+  .tier.selected{background:#303b46}
+  .tier[data-tier="emerging"].selected{border-color:var(--emerging)}
+  .tier[data-tier="everyday"].selected{border-color:var(--everyday)}
+  .tier[data-tier="elite"].selected{border-color:var(--elite)}
+  .tier.selected .tier-text,.tier.selected .tier-label{color:var(--chalk)}
+
+  /* CONSISTENCY */
+  .consistency{background:linear-gradient(180deg,var(--surface),var(--surface-2));border:1px solid var(--line);border-radius:8px;padding:1.4rem;margin-top:1.5rem}
+  .consistency h3{font-family:'Anton',sans-serif;font-weight:400;font-size:1.25rem;text-transform:uppercase;margin-bottom:.3rem}
+  .consistency p{color:var(--muted);font-size:.9rem;margin-bottom:1rem;max-width:60ch}
+  .cons-opts{display:grid;gap:.55rem}
+  @media(min-width:640px){.cons-opts{grid-template-columns:1fr 1fr 1fr}}
+  .cons{cursor:pointer;text-align:left;font:inherit;color:var(--chalk);background:var(--surface-2);border:1px solid var(--line);border-radius:6px;padding:.8rem .9rem;transition:border-color .16s,background .16s,transform .1s}
+  .cons:hover{transform:translateY(-2px)}
+  .cons:focus-visible{outline:2px solid var(--elite);outline-offset:2px}
+  .cons.selected{border-color:var(--elite);background:#303b46}
+  .cons .ch{font-weight:600;font-size:.95rem;display:block;margin-bottom:.15rem}
+  .cons .sub{font-size:.76rem;color:var(--muted);font-family:'Space Mono',monospace}
+
+  /* VERDICT */
+  .verdict-panel{margin-top:1.5rem;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:1.6rem 1.4rem;box-shadow:var(--shadow)}
+  .vp-rating{display:flex;align-items:flex-end;gap:.9rem;border-bottom:1px solid var(--line);padding-bottom:1.1rem;margin-bottom:1.1rem;flex-wrap:wrap}
+  .vp-big{font-family:'Anton',sans-serif;font-size:4rem;line-height:.85;color:var(--muted-dim);transition:color .35s}
+  .vp-outof{font-family:'Space Mono',monospace;color:var(--muted-dim);font-size:1rem;margin-bottom:.5rem}
+  .vp-verdict-text{margin-bottom:.55rem;flex:1;min-width:180px}
+  .vp-verdict-text .v-head{font-weight:700;font-size:1.05rem;transition:color .35s}
+  .vp-verdict-text .v-sub{color:var(--muted);font-size:.88rem;margin-top:.15rem}
+  .vp-group{margin-bottom:1.1rem}
+  .vp-group h4{font-family:'Space Mono',monospace;font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;margin-bottom:.55rem}
+  .vp-group.standard h4{color:var(--elite)}
+  .vp-group.drift h4{color:var(--low)}
+  .vp-group .hint{color:var(--muted);font-size:.8rem;font-weight:400;text-transform:none;letter-spacing:0;font-family:'Inter',sans-serif;margin-left:.5rem}
+  .chips{display:flex;flex-wrap:wrap;gap:.4rem}
+  .chip{font-size:.8rem;padding:.32rem .7rem;border-radius:20px;border:1px solid var(--line);background:var(--surface-2)}
+  .chip .ct{color:var(--muted-dim);font-size:.72rem}
+  .chip.drift{border-color:var(--low)}
+  .chip.standard{border-color:var(--elite)}
+  .vp-empty{color:var(--muted-dim);font-size:.85rem;font-style:italic}
+
+  .debrief{margin-top:1.4rem;border-top:1px solid var(--line);padding-top:1.4rem;display:none}
+  .debrief.show{display:block}
+  .debrief > h3{font-family:'Anton',sans-serif;font-weight:400;font-size:1.35rem;text-transform:uppercase;margin-bottom:.9rem}
+  .db-overview p{font-size:.92rem;color:var(--chalk);margin-bottom:1.2rem;max-width:66ch}
+  .db-overview b{font-weight:700}
+  .db-steps-h{font-family:'Space Mono',monospace;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:.4rem}
+  .db-step{display:flex;gap:.85rem;padding:.85rem 0;border-top:1px solid var(--line)}
+  .db-step .num{font-family:'Anton',sans-serif;font-size:1.15rem;color:var(--elite);min-width:1.7rem;text-align:center;flex:none;line-height:1.3}
+  .db-step .body{flex:1}
+  .db-step .s-head{font-weight:600;font-size:.96rem;display:flex;align-items:center;gap:.5rem;flex-wrap:wrap}
+  .db-step .s-tier{font-family:'Space Mono',monospace;font-size:.6rem;letter-spacing:.08em;text-transform:uppercase;padding:.12rem .42rem;border-radius:3px;border:1px solid var(--line)}
+  .db-step .s-tier.emerging{color:var(--emerging);border-color:var(--emerging)}
+  .db-step .s-tier.everyday{color:var(--everyday);border-color:var(--everyday)}
+  .db-step .s-pillar{font-family:'Space Mono',monospace;font-size:.66rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted-dim);margin:.2rem 0 .4rem}
+  .db-step .s-fix{font-size:.89rem;color:var(--muted);max-width:64ch}
+  .db-protect{margin-top:1.2rem;background:var(--surface-2);border:1px solid var(--line);border-radius:6px;padding:.85rem .95rem}
+  .db-protect .d-h2{font-family:'Space Mono',monospace;font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:var(--elite);margin-bottom:.3rem}
+  .db-protect p{font-size:.85rem;color:var(--muted);max-width:64ch}
+  .db-note{font-family:'Space Mono',monospace;font-size:.72rem;color:var(--muted-dim);margin-top:1.1rem}
+
+  /* DUE STATUS */
+  .due-status{font-family:'Space Mono',monospace;font-size:.78rem;letter-spacing:.04em;padding:.6rem .85rem;border-radius:6px;margin-bottom:1.1rem;border:1px solid var(--line)}
+  .due-status.ok{color:var(--muted);background:var(--surface-2)}
+  .due-status.soon{color:var(--elite);border-color:var(--elite);background:rgba(242,193,78,.08)}
+  .due-status.over{color:var(--low);border-color:var(--low);background:rgba(200,85,61,.1)}
+
+  /* ACTIVE PLAN REVIEW */
+  .active-plan{background:var(--surface-2);border:1px solid var(--elite);border-radius:8px;padding:1.2rem 1.2rem 1rem;margin-bottom:1.4rem}
+  .ap-head{display:flex;align-items:baseline;gap:.6rem;flex-wrap:wrap;margin-bottom:.3rem}
+  .ap-head h3{font-family:'Anton',sans-serif;font-weight:400;font-size:1.15rem;text-transform:uppercase}
+  .ap-date{font-family:'Space Mono',monospace;font-size:.7rem;color:var(--muted-dim);margin-left:auto}
+  .ap-note{font-size:.85rem;color:var(--muted);margin-bottom:1rem;max-width:62ch}
+  .ap-item{display:flex;gap:.8rem;align-items:flex-start;padding:.7rem 0;border-top:1px solid var(--line);flex-wrap:wrap}
+  .ap-text{flex:1;min-width:200px}
+  .ap-comp{font-weight:600;font-size:.92rem}
+  .ap-pillar{font-family:'Space Mono',monospace;font-size:.62rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted-dim);margin-left:.4rem}
+  .ap-fix{font-size:.83rem;color:var(--muted);margin-top:.2rem}
+  .ap-opts{display:flex;gap:.35rem;flex:none}
+  .ap-btn{font:inherit;font-size:.76rem;cursor:pointer;background:var(--surface-3);border:1px solid var(--line);color:var(--muted);border-radius:5px;padding:.35rem .6rem;transition:all .15s}
+  .ap-btn:hover{transform:translateY(-1px)}
+  .ap-btn:focus-visible{outline:2px solid var(--elite);outline-offset:2px}
+  .ap-btn.sel.done{background:var(--everyday);border-color:var(--everyday);color:#0c1a14}
+  .ap-btn.sel.partly{background:var(--elite);border-color:var(--elite);color:#1a1205}
+  .ap-btn.sel.no{background:var(--low);border-color:var(--low);color:#1f0c08}
+
+  /* RECONCILIATION */
+  .db-recon{margin-bottom:1.3rem;padding-bottom:.4rem}
+  .db-recon .d-h2{font-family:'Space Mono',monospace;font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:.6rem}
+  .rec-ft{text-transform:none;letter-spacing:0;color:var(--muted-dim);margin-left:.5rem}
+  .rec-ft b{color:var(--chalk)}
+  .rec-row{padding:.55rem .75rem;border-radius:6px;margin-bottom:.4rem;border-left:3px solid var(--line);background:var(--surface-2)}
+  .rec-comp{font-weight:600;font-size:.88rem;display:block;margin-bottom:.15rem}
+  .rec-msg{font-size:.83rem;color:var(--muted)}
+  .rec-row.earned{border-left-color:var(--everyday)}
+  .rec-row.flag{border-left-color:var(--low);background:rgba(200,85,61,.08)}
+  .rec-row.flag .rec-msg{color:#e7a594}
+  .rec-row.patience,.rec-row.honest{border-left-color:var(--elite)}
+  .rec-row.pending{border-left-color:var(--muted-dim);opacity:.8}
+
+  .actions.backup{margin-top:.6rem}
+  .btn.small{font-size:.8rem;padding:.5rem .9rem;color:var(--muted)}
+
+  .actions{display:flex;gap:.7rem;flex-wrap:wrap;margin-top:1.4rem}
+  button.btn{font:inherit;font-weight:600;cursor:pointer;padding:.7rem 1.3rem;border-radius:6px;border:1px solid var(--line);background:var(--surface-2);color:var(--chalk);transition:border-color .15s,background .15s,transform .1s}
+  button.btn:hover{transform:translateY(-2px)}
+  button.btn:focus-visible{outline:2px solid var(--elite);outline-offset:2px}
+  button.btn.primary{background:var(--elite);color:#1a1205;border-color:var(--elite)}
+  button.btn.ghost{background:transparent}
+
+  .snapshots{margin-top:1.4rem}
+  .snapshots h4{font-family:'Space Mono',monospace;font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin-bottom:.6rem}
+  .snap-row{display:flex;align-items:center;gap:.8rem;padding:.6rem .8rem;border:1px solid var(--line);border-radius:6px;background:var(--surface);margin-bottom:.45rem;font-size:.88rem}
+  .snap-rating{font-family:'Anton',sans-serif;font-size:1.35rem;min-width:2.4ch;text-align:center}
+  .snap-date{color:var(--muted);font-family:'Space Mono',monospace;font-size:.78rem}
+  .snap-delta{margin-left:auto;font-family:'Space Mono',monospace;font-size:.8rem;font-weight:700}
+  .snap-delta.up{color:var(--everyday)} .snap-delta.down{color:var(--low)} .snap-delta.flat{color:var(--muted-dim)}
+
+  footer.foot{margin-top:3rem;padding-top:1.5rem;border-top:1px solid var(--line);color:var(--muted-dim);font-size:.8rem;font-family:'Space Mono',monospace;text-align:center;letter-spacing:.04em}
+  .toast{position:fixed;bottom:1.5rem;left:50%;transform:translateX(-50%) translateY(120%);background:var(--elite);color:#1a1205;font-weight:600;font-size:.9rem;padding:.7rem 1.3rem;border-radius:8px;z-index:60;transition:transform .35s;box-shadow:0 10px 30px -8px rgba(0,0,0,.6)}
+  .toast.show{transform:translateX(-50%) translateY(0)}
+  @media (prefers-reduced-motion: reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="eyebrow">Everyday Athlete Academy · Coach Profiling</div>
+    <h1>The Coach<br>Avatar<span class="dim">.</span></h1>
+    <p class="lede">You profile your players across Emerging, Everyday and Elite. This is the same lens, turned around — <strong>the standard you hold them to, held up to you.</strong> Eight pillars, broken into the 32 behaviours that actually make them up.</p>
+    <div class="spine">One line runs through every component: <b>proactive beats reactive.</b> Elite means you're ahead of it — you've clocked the slip before it's a problem. Coasting <b>is</b> the reactive state. So under every behaviour, the same question: are you ahead of it, or chasing it?</div>
+  </div>
+</header>
+
+<div class="scoreboard">
+  <div class="sb-inner">
+    <div class="rating-badge" id="badge">—</div>
+    <div class="sb-meta">
+      <div class="sb-label">Coach Rating</div>
+      <div class="sb-verdict" id="verdict">Start profiling below</div>
+    </div>
+    <div class="sb-progress" id="progress">0 / 32</div>
+  </div>
+</div>
+
+<main class="wrap">
+  <div class="section-head"><span class="n">THE EIGHT</span><h2>Score the behaviour, not the vibe</h2></div>
+  <p class="intro-note">Each pillar breaks into its real components. Score each one first-instinct — the moment you start arguing for Elite, you're Everyday. Open the breakdown on any pillar to see why it's load-bearing and how it drifts when you coast.</p>
+  <div id="pillars"></div>
+
+  <div class="consistency">
+    <h3>Consistency — the multiplier</h3>
+    <p>Not a ninth pillar. It's the rate you sustain the other eight. A 9 on every behaviour three days in five isn't a 9. It's the same question asked of all 32 at once: every time, or only when you feel like it?</p>
+    <div class="cons-opts" id="consistency">
+      <button class="cons" data-cons="high"><span class="ch">Every time</span><span class="sub">×1.00 — the system, not the mood</span></button>
+      <button class="cons" data-cons="mid"><span class="ch">Most days</span><span class="sub">×0.92 — effort holds it, not habit</span></button>
+      <button class="cons" data-cons="low"><span class="ch">When I feel like it</span><span class="sub">×0.82 — this is the coast</span></button>
+    </div>
+  </div>
+
+  <div class="verdict-panel" id="verdictPanel">
+    <div class="due-status" id="dueStatus" style="display:none"></div>
+
+    <div class="active-plan" id="activePlan" style="display:none">
+      <div class="ap-head">
+        <h3>Last month's plan — what did you actually do?</h3>
+        <span class="ap-date" id="activePlanDate"></span>
+      </div>
+      <p class="ap-note">Tick each one honestly before you run this month's check. This is the bit that stops the rating becoming a vanity number.</p>
+      <div id="activePlanBody"></div>
+    </div>
+
+    <div class="vp-rating">
+      <div class="vp-big" id="vpBig">—</div>
+      <div class="vp-outof">/ 10</div>
+      <div class="vp-verdict-text">
+        <div class="v-head" id="vHead">Profile the behaviours to see your rating</div>
+        <div class="v-sub" id="vSub">Pillar scores roll up live. Consistency adjusts the final number.</div>
+      </div>
+    </div>
+    <div class="vp-group drift">
+      <h4>Where the drift is <span class="hint">your weakest behaviours — start here</span></h4>
+      <div class="chips" id="grpDrift"><span class="vp-empty">Nothing scored yet.</span></div>
+    </div>
+    <div class="vp-group standard">
+      <h4>Your standard <span class="hint">behaviours already at Elite</span></h4>
+      <div class="chips" id="grpStandard"><span class="vp-empty">Nothing at Elite yet.</span></div>
+    </div>
+
+    <div class="actions">
+      <button class="btn primary" id="debriefBtn">Build my action plan</button>
+      <button class="btn" id="saveBtn">Complete &amp; save this check</button>
+      <button class="btn ghost" id="resetBtn">Reset</button>
+    </div>
+    <div class="actions backup">
+      <button class="btn ghost small" id="exportBtn">Back up to file</button>
+      <button class="btn ghost small" id="importBtn">Restore from file</button>
+      <input type="file" id="importFile" accept="application/json" style="display:none">
+    </div>
+
+    <div class="debrief" id="debrief">
+      <h3>Your debrief &amp; action plan</h3>
+      <div id="debriefBody"></div>
+    </div>
+
+    <div class="snapshots" id="snapWrap" style="display:none">
+      <h4>Your checks over time</h4>
+      <div id="snapList"></div>
+    </div>
+  </div>
+
+  <footer class="foot">Built for match day · Re-run monthly — the drift only counts if you're looking</footer>
+</main>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const DATA = [
+  {
+    key:"organised", name:"Organised",
+    def:"Not tidiness — whether the next right thing is already decided before the moment arrives. You've stripped improvisation out of everywhere it doesn't belong, so the only thing you improvise is the live read of the human in front of you.",
+    why:"The pillar the other seven stand on. No mapped block, no long process. No tracked levers, no holistic coaching. No system surfacing who's slipping, no enforcement. When Organised goes it doesn't fail loudly — it just makes every other pillar harder. Usually the first domino in a coast.",
+    drift:"The quietest pillar to lose. The first tell isn't a disaster — it's prepping later. Night-before becomes morning-of becomes car-park. Then you stop reviewing numbers before sessions. Nothing breaks for weeks, then two clients plateau at once and you can't say when it started — because the system that would've told you is the thing that slipped.",
+    check:["Was every session today decided before today?","Could I name any client's last three top sets without opening anything?","If I vanished for a week, would my clients' programs keep running?"],
+    comps:[
+      {name:"Session readiness", q:"Built before they walk in, or in the car park?",
+        emerging:"Built on the fly. You know the movements, but the session's decided in the moment. Works because you're experienced, not because it's planned.",
+        everyday:"Planned the night before or that morning. Solid, but it's recent prep held by memory. Miss the window and you're improvising.",
+        elite:"The week's sessions exist before the week starts. You walk in to deliver, not design — it was ready four days ago, not four minutes ago."},
+      {name:"Client data & tracking", q:"Numbers logged, one tap away, and actually used?",
+        emerging:"Logged when you remember. Lives in your head or scattered notes. You reconstruct where a client's at from memory each session.",
+        everyday:"Logged consistently, but you dig for it. The data exists; using it takes effort, so you coach off feel and check only when something's off.",
+        elite:"Every client's history one tap away, and you've looked before they arrive. You know last session's top set and today's target walking in."},
+      {name:"Program architecture", q:"Macro mapped, or steering week to week?",
+        emerging:"Week to week. Next block decided when this one ends. No map, no long game — just a sequence of sessions.",
+        everyday:"Blocks are planned, but the progression logic lives in your head more than on paper. You'd struggle to hand it off.",
+        elite:"The full arc is mapped and documented well enough to survive an off week. You know what block 3 looks like while you're in block 1."},
+      {name:"Operations & admin", q:"The business wrapper — runs, or leaks?",
+        emerging:"Reactive. Chasing payments, double-booking, comms slipping. The business side eats coaching time.",
+        everyday:"Mostly runs, on your manual effort. No automation; stop pushing for a week and it piles up.",
+        elite:"Systemised. Bookings, reminders, payments, onboarding run with minimal hands. Admin doesn't compete with coaching for attention."}
+    ]
+  },
+  {
+    key:"process", name:"Doesn't Rush the Process",
+    def:"Patience as a discipline, not a personality trait. Building for where they'll be in six months and having the spine to hold that when the client — or you — wants the shiny thing now.",
+    why:"It's what makes results real instead of rented. Rushed progress shows up fast and leaves faster — injuries, plateaus, burnout. The long game is the actual product. And connection buys you the runway to run it: clients only give you the time if they trust you.",
+    drift:"Drifts when you get bored or insecure. A quiet block makes you reach for a flashy session to feel like you're doing something. You start chasing the client's impatience instead of holding it. The plan survives most weeks, then fewer, until you're freestyling toward whatever feels good today.",
+    check:["Did I program for today's dopamine or this block's outcome?","When a client pushed for the shiny thing this week, did I hold or bend?","Can I sit comfortably in a quiet phase without forcing progress?"],
+    comps:[
+      {name:"Progressive design", q:"Built around the long arc, or session to session?",
+        emerging:"You build the session that feels right today. No deliberate progression — just movement and effort.",
+        everyday:"You progress logically within a block, but the arc beyond it is fuzzy. Good locally, hazy long-term.",
+        elite:"Every session is a known step in a months-long build. You can show a client exactly where today fits in where they're going."},
+      {name:"Holding the line", q:"When they want the shiny thing, do you hold?",
+        emerging:"Client wants a PB or a flashy session, they get it. Hard to say no when they're keen.",
+        everyday:"You hold most of the time, but cave more than you'd like when someone pushes. The plan bends under pressure.",
+        elite:"You hold the line and sell why — they leave wanting the boring-but-right thing. Pressure doesn't move you because the plan's built on conviction."},
+      {name:"Reading readiness", q:"Do you pull back when the signs say pull back?",
+        emerging:"You run the plan as written regardless. Tired, beat up, flat — the session goes ahead anyway.",
+        everyday:"You'll deload when it's obvious, but reactively — after performance drops, not before.",
+        elite:"You read fatigue, sleep and life stress and adjust before it costs them. You pull back on a Tuesday because you saw it coming, not after a bad session."},
+      {name:"Selling patience", q:"Can you make them want the long game?",
+        emerging:"You tell them to be patient. It doesn't land, because you haven't sold why.",
+        everyday:"You explain the long game when results are slow — reactively, to reassure. Works, but only once they're already worried.",
+        elite:"You set the expectation of quiet phases up front, so when they come, the client's calm. They trust the process because you framed it before they needed it."}
+    ]
+  },
+  {
+    key:"holistic", name:"Holistic",
+    def:"Coaching every lever that moves the goal, not just the one you're standing next to. Training is one input. Nutrition, recovery, sleep, stress, mindset all move the outcome — and you watch them before the client knows they're slipping.",
+    why:"The gym is maybe a third of the result. A client eating like a student and sleeping five hours stalls no matter how good the program is — and they blame the program. Coaching only the training caps how far they get and makes you look worse than you are.",
+    drift:"Drifts to just the training. The other levers take conversations, and conversations take energy you stop spending when you coast. You go quiet on nutrition, stop asking about sleep, and wait for the client to raise recovery — which they won't, because they don't know to.",
+    check:["Did I ask about anything outside the gym this week, unprompted?","Do I know which of my clients is sleeping badly right now?","Am I coaching the goal, or just the hour in front of me?"],
+    comps:[
+      {name:"Training", q:"Is the actual programming sharp and specific?",
+        emerging:"Generic. Sound but not specific to the goal or the individual.",
+        everyday:"Well-built and individualised. Probably your strongest ground — most coaches live here.",
+        elite:"Precise and goal-specific, and you treat it as one input among several, not the whole job."},
+      {name:"Nutrition", q:"Proactive, or only when asked?",
+        emerging:"You stay out of it unless a client asks directly. No system, no framework offered.",
+        everyday:"You've got the guide and you'll help when raised — but it's reactive. They bring it to you.",
+        elite:"You track whether nutrition's actually moving and raise it before it stalls them. The framework's in their hands before they ask."},
+      {name:"Recovery & sleep", q:"Do you watch it, or wait for it to break?",
+        emerging:"Not on your radar unless someone's visibly wrecked.",
+        everyday:"You address it when a client flags fatigue. Reactive — after it's already costing them.",
+        elite:"You ask about sleep and load proactively and adjust training to it. You know who's under-recovered before they tell you."},
+      {name:"Mindset & lifestyle", q:"Do you coach the human, or just the lifter?",
+        emerging:"Out of scope. You coach the session, not the person around it.",
+        everyday:"You talk it through when something's clearly bothering them. Supportive, but only once it surfaces.",
+        elite:"You read motivation, stress and life context and factor them in before they derail training. Coaching the whole person, on purpose."}
+    ]
+  },
+  {
+    key:"command", name:"Takes Command",
+    def:"Authority and presence. The room runs on your energy, not the client's mood. You set the tempo and they rise to it — led, never babysat. You own the call on what today's session is.",
+    why:"It's what makes a session feel like coaching instead of supervised gym time. Clients pay for someone to take the wheel. Follow the room instead of leading it and a flat client gets a flat session — they feel the difference even if they can't name it. Command is half of why they keep showing up.",
+    drift:"Drifts into following. When you coast, you stop driving and start matching the client's energy — flat client, flat session. You take the session they expect rather than the one they need. The room starts running on their mood instead of your standard.",
+    check:["Did I set today's energy, or absorb the client's?","Did clients leave with more than they walked in with?","Was today's session my call, or theirs by default?"],
+    comps:[
+      {name:"Room energy & tempo", q:"Do you set it, or absorb it?",
+        emerging:"The client's mood sets the tone. Flat client, flat session. Present but not driving.",
+        everyday:"You bring energy most days, but a low client can still pull you down with them.",
+        elite:"The room runs on your energy. You set the tempo and they rise — even on a day they didn't want to show up."},
+      {name:"Live technical control", q:"Do you catch the broken rep before they feel it?",
+        emerging:"You spot the big faults after they happen. Subtle breakdowns slip by.",
+        everyday:"You catch most faults and correct them, but it interrupts the flow — stop, fix, restart.",
+        elite:"You see the rep going wrong before it does and cue mid-set without breaking rhythm. Correction is seamless."},
+      {name:"Leading vs following", q:"Do you drive the session, or get steered?",
+        emerging:"The client largely runs the show — what they want to do, you do.",
+        everyday:"You lead, but you negotiate more than you'd like. They can talk you off the plan.",
+        elite:"You own the session. You take input but the call is yours, and they trust you enough to follow it."},
+      {name:"Decisiveness", q:"Do you own the call, even when it's unpopular?",
+        emerging:"You hedge. Hard calls — deload, drop a lift, change direction — get softened or deferred.",
+        everyday:"You make the call, but explain it apologetically, like you need permission.",
+        elite:"You make the call cleanly and own it. They feel safe because someone's clearly steering."}
+    ]
+  },
+  {
+    key:"comms", name:"Great Communicator",
+    def:"Clarity in the moment and across the relationship. Fixing a rep in three words, explaining why a lift matters in one sentence a 21-year-old actually hears, and making sure they always know where they are and where they're headed — by design, not accident.",
+    why:"Coaching is just communication with a barbell attached. A brilliant program the client doesn't understand or buy into is a worse program. And the big-picture conversation is most of what makes them feel coached rather than instructed — it's also where buy-in for the long game lives.",
+    drift:"Drifts to instructions only. Cueing the what is the minimum and survives a coast — but explaining the why takes effort, so it goes first. Then the big conversation stops happening by design and only happens when a client's worried. They stop knowing where they're heading, and quietly wonder if you do.",
+    check:["Did I explain a why today, not just a what?","Does every client know what we're working toward right now?","When did I last have the big-picture conversation — by design, or because they got nervous?"],
+    comps:[
+      {name:"In-the-moment cueing", q:"Can you fix a rep in three words?",
+        emerging:"Your cues are wordy or vague. The client has to interpret. Sometimes it lands, sometimes not.",
+        everyday:"Clear, effective cues. They understand and adjust. Solid live communication.",
+        elite:"Short, precise, individual. You know which cue works for which client and the fix lands first time, mid-set."},
+      {name:"Explaining the why", q:"One sentence a 21-year-old actually hears?",
+        emerging:"The why stays in your head. You tell them what to do and move on.",
+        everyday:"You explain the reasoning when there's time and they ask. Good, but not built into how you coach.",
+        elite:"You explain the why in plain, sticky language by default. They don't just follow the plan, they get it — which is why they buy in."},
+      {name:"Big-picture conversation", q:"Do they always know where they're heading?",
+        emerging:"Rarely happens. They know today's session, not the destination.",
+        everyday:"Happens occasionally, usually when a client gets uncertain. Reactive.",
+        elite:"Built into the rhythm. You reset the map — here's where we are, here's where we're going — before they need it."},
+      {name:"Listening & reading", q:"Two-way, or just broadcasting?",
+        emerging:"Mostly one-way. You instruct; you don't pick up much of what they're not saying.",
+        everyday:"You listen when they talk and respond well. But you wait for them to raise things.",
+        elite:"You read what they're not saying — the hesitation, the off mood — and address it before they have to spell it out."}
+    ]
+  },
+  {
+    key:"expectations", name:"Sets Clear Expectations",
+    def:"Two jobs, not one: set the standard clearly, and enforce it every week. Anyone can write the contract at signup. The coach you're building is the one who chases it in week six when it's awkward.",
+    why:"Expectations set and abandoned are worse than none — they teach clients your standards are optional. Enforcement is where retention quietly lives: the client who slips and hears nothing assumes you've stopped caring, and they're half right. Holding the line is how you show the relationship is real.",
+    drift:"The classic coast pillar. Setting expectations feels good and happens at the start. Enforcement is the unglamorous, repetitive, slightly confrontational part — exactly what a coasting coach avoids. You keep setting standards and quietly stop holding them, and clients learn fast that nothing happens if they slide.",
+    check:["Who slipped this week, and did they hear from me about it?","Are the standards I set in week one still being held now?","When did I last have an uncomfortable accountability conversation?"],
+    comps:[
+      {name:"Setting the contract", q:"Is the standard clear from day one?",
+        emerging:"Vague. Expectations are assumed, not stated. Nobody's quite sure what good looks like.",
+        everyday:"You set clear expectations at the start — what you expect, what they get. Strong opening.",
+        elite:"Crystal clear and mutual from the start, and revisited so it stays live rather than a forgotten onboarding chat."},
+      {name:"Enforcement", q:"Do you actually hold the line week to week?",
+        emerging:"You don't. Someone slides and you let it ride — the conversation's awkward, so it doesn't happen.",
+        everyday:"You enforce when it's blatant, but the smaller slides get a pass. Enforcement fades after the first few weeks.",
+        elite:"You hold the standard every week, not just at signup. Slipping has a consequence — a conversation — every time, not occasionally."},
+      {name:"Catching slips early", q:"Do you catch the drift before they quit?",
+        emerging:"You notice after the cancellation. Reactive — the slip's already become a decision.",
+        everyday:"You catch slips once they're visible — missed sessions, dropped effort. After the fact, but you catch them.",
+        elite:"You spot the early signal — the slightly-off message, the energy dip — and address it before they've talked themselves out of it."},
+      {name:"Accountability systems", q:"Structure that surfaces drift, or do you rely on noticing?",
+        emerging:"None. Accountability depends entirely on you happening to remember.",
+        everyday:"Loose check-ins, inconsistently run. Some structure, mostly manual and easy to skip.",
+        elite:"A real rhythm — check-ins, reviews, structure that surfaces who's slipping before you'd have spotted it by eye."}
+    ]
+  },
+  {
+    key:"credibility", name:"Has Credibility",
+    def:"Demonstrated competence and earned trust. Not credentials — proof. You've done it, you still do it, and it shows. Credibility is what lets you leave the quals off the bio and still have clients trust your call.",
+    why:"The foundation every other pillar's authority rests on. A client follows the long process, holds the standard, takes the hard call — because they believe you know what you're doing. Without credibility, command reads as bossiness and patience reads as stalling. With it, everything you do lands with weight.",
+    drift:"Doesn't drift as fast as the others, but it stales. You stop visibly training, stop learning, stop putting proof where people can see it. You coast on a reputation built earlier. It holds for a while — then a sharper, more visibly-in-the-arena coach shows up and the contrast does the talking.",
+    check:["Am I still visibly doing the thing I coach?","When did I last learn something that changed how I coach?","Can a prospect see proof I'm good, or do they take my word?"],
+    comps:[
+      {name:"Walking the walk", q:"Are you still visibly in the arena?",
+        emerging:"You coach it but don't live it visibly. Clients have no sign you practise what you preach.",
+        everyday:"You train and you're consistent, but it's private. The walk happens; nobody sees it.",
+        elite:"Visibly in it — the ultra running, the training, the standard held in public. The proof is the example you set, on show."},
+      {name:"Visible proof & track record", q:"Can a prospect see you're good?",
+        emerging:"No visible results or proof. Trust rests on your word alone.",
+        everyday:"You've got results, but they're private — in your sessions, not anywhere a prospect can find them.",
+        elite:"Receipts in plain sight — client results, your own, the work — so credibility lands before you've said a word."},
+      {name:"Knowledge depth", q:"Can you defend the why, not just run the what?",
+        emerging:"You run methods you can't fully justify. Fine until someone asks why, or it stops working.",
+        everyday:"Solid knowledge — you know your stuff and can explain most calls.",
+        elite:"Deep and current. You know the why cold, you're still learning, and you adapt when the evidence moves. Defensible under pressure."},
+      {name:"Trust in the room", q:"Do you do what you said you'd do?",
+        emerging:"Inconsistent. Promises and follow-through don't always match, which quietly erodes trust.",
+        everyday:"Reliable — you mostly do what you say. Trust is solid.",
+        elite:"Your word is bankable. What you say will happen, happens. That reliability is its own form of proof."}
+    ]
+  },
+  {
+    key:"connection", name:"Connection",
+    def:"Clients feel genuinely known — not communicated-to, known. You track their world, you reach out first, and the relationship is real enough that they give you the long process and stay when results go quiet.",
+    why:"The single biggest lever on retention, and the one that holds when results don't. Anyone can keep a client who's PR-ing every week. Connection is why they stay through the plateau — and the plateau is where most clients quit. It also buys the patience the long game needs. Most undervalued pillar, most expensive to lose.",
+    drift:"The most dangerous drift, because it's invisible and slow. You stop asking about the stuff outside the gym. You stop reaching out between sessions. The coaching stays technically fine, so no alarm sounds — but the relationship hollows out, and one day a client leaves for no reason, and the reason was six weeks of you not asking about their life.",
+    check:["Did I ask any client about something outside the gym this week?","When did I last message a client just to check in, not about logistics?","Could I name what's going on in my clients' lives right now?"],
+    comps:[
+      {name:"Knowing their world", q:"Do you know the life outside the gym?",
+        emerging:"You know their lifts, not their life. The relationship's transactional.",
+        everyday:"You know the big stuff and remember it when they mention it. But you're not tracking it actively.",
+        elite:"You know the knee, the kid's name, Saturday's game — and you bring it up first. The detail tells them they're seen."},
+      {name:"Proactive outreach", q:"Do you reach out, or only respond?",
+        emerging:"Contact only happens in sessions. Nothing between unless they message you.",
+        everyday:"You respond well when they reach out, and check in occasionally. Mostly reactive.",
+        elite:"You initiate — a check-in after a hard week, a message about the game they had. They feel held between sessions, not just during."},
+      {name:"Genuine rapport", q:"Do they feel liked, or processed?",
+        emerging:"Polite and professional, but cool. They're a client, not a person you connect with.",
+        everyday:"Warm, easy rapport. They like you and you like them. Good ground.",
+        elite:"Real connection — they feel genuinely liked and understood, not run through a system. The relationship feels personal because it is."},
+      {name:"Following the thread", q:"Do you remember last week's thing and ask this week?",
+        emerging:"Each session starts fresh. Last week's conversation is gone.",
+        everyday:"You remember notable things and follow up sometimes. Hit and miss.",
+        elite:"You carry the thread — last week's interview, the niggle, the trip — and ask before they raise it. Nothing important drops."}
+    ]
+  }
+];
+
+const TIER_VALUE = {emerging:5.5, everyday:7.0, elite:9.0};
+const CONS_MULT  = {high:1.00, mid:0.92, low:0.82};
+const CONS_LABEL = {high:"every time", mid:"most days", low:"when you feel like it"};
+const TOTAL_COMPS = DATA.reduce((n,p)=>n+p.comps.length,0);
+
+// Concrete next move per behaviour. emerging = foundational fix, everyday = proactive upgrade.
+const FIXES = {
+  "organised:0":{emerging:"Block 30 mins every Sunday and build the week's sessions before Monday. No session gets designed inside the gym.", everyday:"Move prep from night-before to week-ahead — batch all of next week's sessions in one sitting so a missed evening can't derail you."},
+  "organised:1":{emerging:"Pick one place — your dashboard — and log every top set the moment it happens. No memory, no scattered notes.", everyday:"Add a 2-minute pre-session glance: open each client's last numbers before they arrive, so you walk in knowing the target."},
+  "organised:2":{emerging:"Map the next two blocks on paper now, not week to week. Even a rough 12-week arc beats steering blind.", everyday:"Get the progression logic out of your head and onto the page — written clearly enough someone else could run it."},
+  "organised:3":{emerging:"List every admin task currently chasing you and set one fixed time a week to clear it, so it stops bleeding into coaching.", everyday:"Automate one thing this month — booking reminders or payments — so the business runs without your manual push."},
+  "process:0":{emerging:"Before each session, write the one reason it exists in the block. If you can't, it's improvised, not programmed.", everyday:"Sketch the arc beyond the current block so every session has a known place in a months-long build, not just this week."},
+  "process:1":{emerging:"Next time a client pushes for the shiny thing, practise one line on why the boring thing serves their goal better. Hold it once.", everyday:"When you feel yourself about to bend, pause and sell the why instead — aim to have them leave wanting the right thing."},
+  "process:2":{emerging:"Add a 10-second check-in at the top of each session — sleep, soreness, stress — and let it adjust the session before it starts.", everyday:"Pull back proactively on the signals, not after a bad session. Pre-empt one deload this block from fatigue you spotted early."},
+  "process:3":{emerging:"At signup, set the expectation that progress comes in quiet phases. Frame it before they ever experience it.", everyday:"Move the patience conversation upstream — have it before results slow, so the client's already calm when the plateau hits."},
+  "holistic:0":{emerging:"Individualise at least one variable per client. The program should look different for different goals, not copy-pasted.", everyday:"Keep training sharp but treat it as one input — tie each block to the non-training levers it depends on."},
+  "holistic:1":{emerging:"Put your nutrition framework in every client's hands proactively. Don't wait to be asked.", everyday:"Add nutrition to your tracking — raise it before it stalls them, rather than when they bring it up."},
+  "holistic:2":{emerging:"Ask every client one sleep or recovery question this week. Get it on your radar before it breaks something.", everyday:"Make recovery a tracked input — know who's under-recovered right now and adjust their load before they flag it."},
+  "holistic:3":{emerging:"Start one non-training conversation per client about stress or motivation. Coach the person, not just the session.", everyday:"Factor life context into programming proactively — when someone's slammed at work, adjust before it derails them."},
+  "command:0":{emerging:"Decide your energy before each session and bring it regardless of the client's mood. Set the tone in the first two minutes.", everyday:"On a flat-client day, deliberately lift the room instead of matching it. Make that the rep you practise this block."},
+  "command:1":{emerging:"Pick one lift per session to watch like a hawk and cue the fault before the rep breaks, not after.", everyday:"Work on cueing mid-set without stopping the flow — correct inside the rhythm instead of stop-fix-restart."},
+  "command:2":{emerging:"Walk in with the session already decided. Take input, but make the call yours, not theirs by default.", everyday:"When a client tries to talk you off the plan, hold the call and explain it. Stop negotiating the things you know are right."},
+  "command:3":{emerging:"Make one hard call this week — a deload, a dropped lift — cleanly, without softening or deferring it.", everyday:"Drop the apologetic framing. State the call like you own it — they feel safer when you're clearly steering."},
+  "comms:0":{emerging:"Cut your cues to three words. Pick one fault per client and find the shortest cue that fixes it.", everyday:"Build a personal cue library — know which cue lands for which client so the fix works first time."},
+  "comms:1":{emerging:"For one lift each session, explain why it matters in a single plain sentence. Make the why a habit, not an afterthought.", everyday:"Make the why a default, not a when-there's-time extra. They should understand the plan, not just follow it."},
+  "comms:2":{emerging:"Tell every client where they're heading and why. Most don't know — fix that this week.", everyday:"Schedule the map-reset — proactively remind them where they are and where they're going, before they get uncertain."},
+  "comms:3":{emerging:"Talk less, ask more. Spend one session mostly listening and see what you've been missing.", everyday:"Start reading what they're not saying — name the off mood or hesitation before they have to spell it out."},
+  "expectations:0":{emerging:"Write down what you expect and what they get, and say it out loud at the start of every relationship. Stop assuming it's understood.", everyday:"Revisit the contract periodically so it stays live — not a forgotten onboarding chat."},
+  "expectations:1":{emerging:"Pick the one standard you've let slide and start holding it this week. Have the awkward conversation once.", everyday:"Stop giving small slides a pass. Hold the standard every week, not just when it's blatant."},
+  "expectations:2":{emerging:"Define what slipping looks like early — the off message, the energy dip — so you catch it before the cancellation.", everyday:"Act on the early signal, not the visible one. Reach out the moment something feels off, before they decide to quit."},
+  "expectations:3":{emerging:"Set up one simple weekly check-in rhythm. Accountability can't depend on you happening to remember.", everyday:"Tighten the check-in into real structure that surfaces who's slipping before you'd have spotted it by eye."},
+  "credibility:0":{emerging:"Start showing your own training. The ultra running is proof — put it where clients and prospects can see it.", everyday:"Make the walk visible. The work already happens privately; let it show, because example is the strongest proof."},
+  "credibility:1":{emerging:"Capture and share one client result this month. Move proof out of private sessions into plain sight.", everyday:"Build a steady drip of visible receipts — results, the work — so credibility lands before you've said a word."},
+  "credibility:2":{emerging:"Pick one method you run and learn the why cold, so you can defend it when someone asks.", everyday:"Keep learning deliberately — find one thing this month that updates how you coach, and adapt."},
+  "credibility:3":{emerging:"Do exactly what you say you'll do this week, every time. Rebuild the word-to-follow-through match.", everyday:"Protect your reliability — it's quiet proof. Never let what you promised and what happened drift apart."},
+  "connection:0":{emerging:"Learn one thing about each client's life outside the gym this week and write it down. Bring it up next session.", everyday:"Track their world actively — the knee, the game, the kid's name — and raise it first, before they mention it."},
+  "connection:1":{emerging:"Message one client this week just to check in — nothing about logistics. Make contact happen outside sessions.", everyday:"Build outreach into a rhythm — a message after a hard week, about the game they had — so they feel held between sessions."},
+  "connection:2":{emerging:"Drop the purely-professional register with one client and connect as a person. Warmth is coaching, not a distraction.", everyday:"Deepen the rapport you've got — make them feel genuinely known, not run through a system."},
+  "connection:3":{emerging:"End each session noting one thing to follow up on. Carry the thread into next week so nothing drops.", everyday:"Make following the thread automatic — ask about last week's thing before they raise it, every time."}
+};
+
+const state = {scores:{}, consistency:null}; // scores["pillarKey:compIdx"] = tier
+
+// BUILD
+const pillarsEl = document.getElementById('pillars');
+DATA.forEach((p, pi) => {
+  const card = document.createElement('section');
+  card.className = 'pillar';
+  card.innerHTML = `
+    <div class="pillar-top">
+      <span class="pillar-num">${String(pi+1).padStart(2,'0')}</span>
+      <span class="pillar-name">${p.name}</span>
+      <span class="pillar-score">
+        <span class="ps-num" id="ps-${p.key}">—</span>
+        <span class="ps-lab">pillar<br>rating</span>
+      </span>
+    </div>
+    <div class="pillar-def">${p.def}</div>
+    <details class="detail">
+      <summary>Why it's load-bearing · how it drifts · self-check</summary>
+      <div class="detail-body">
+        <div class="d-block"><div class="d-h">Why it matters</div><p>${p.why}</p></div>
+        <div class="d-block"><div class="d-h">The drift signal</div><p>${p.drift}</p></div>
+        <div class="d-block"><div class="d-h">Self-check — answer honestly</div><ul>${p.check.map(c=>`<li>${c}</li>`).join('')}</ul></div>
+      </div>
+    </details>
+    <div class="components">
+      ${p.comps.map((c, ci) => `
+        <div class="comp">
+          <div class="comp-head">
+            <span class="comp-name">${c.name}</span>
+            <span class="comp-q">${c.q}</span>
+            <span class="comp-gap" id="gap-${p.key}-${ci}">Not scored</span>
+          </div>
+          <div class="tiers">
+            ${['emerging','everyday','elite'].map(t=>`
+              <button class="tier" data-id="${p.key}:${ci}" data-tier="${t}">
+                <span class="tier-label"><span class="dot"></span>${t}</span>
+                <span class="tier-text">${c[t]}</span>
+              </button>`).join('')}
+          </div>
+        </div>`).join('')}
+    </div>`;
+  pillarsEl.appendChild(card);
+});
+
+// INTERACTION
+document.querySelectorAll('.tier').forEach(btn=>{
+  btn.addEventListener('click', ()=>{
+    const id = btn.dataset.id, tier = btn.dataset.tier;
+    state.scores[id] = tier;
+    document.querySelectorAll(`.tier[data-id="${id}"]`).forEach(b=>b.classList.remove('selected'));
+    btn.classList.add('selected');
+    const [pk, ci] = id.split(':');
+    const gap = document.getElementById(`gap-${pk}-${ci}`);
+    if(tier==='elite'){gap.textContent='At the standard';gap.style.color='var(--elite)';}
+    else if(tier==='everyday'){gap.textContent='1 to Elite';gap.style.color='var(--everyday)';}
+    else {gap.textContent='2 to Elite';gap.style.color='var(--emerging)';}
+    render();
+  });
+});
+document.querySelectorAll('.cons').forEach(btn=>{
+  btn.addEventListener('click', ()=>{
+    state.consistency = btn.dataset.cons;
+    document.querySelectorAll('.cons').forEach(b=>b.classList.remove('selected'));
+    btn.classList.add('selected');
+    render();
+  });
+});
+
+// SCORING
+function bandColor(r){ if(r>=8.3)return 'var(--elite)'; if(r>=7.0)return 'var(--everyday)'; if(r>=6.0)return 'var(--emerging)'; return 'var(--low)'; }
+function bandVerdict(r){
+  if(r>=8.3)return {head:"Ahead of the room", sub:"Elite territory — you're proactive across the board. Protect it; this is the level that erodes quietest."};
+  if(r>=7.0)return {head:"Steady, but reacting", sub:"Competent and reliable, but responding more than anticipating. The gap to Elite is the gap from reactive to proactive."};
+  if(r>=6.0)return {head:"Chasing the game", sub:"Holding on by effort. Real coast risk — take your weakest behaviours and get ahead of them this week."};
+  return {head:"Behind the play", sub:"The drop you saw coming. Not a crisis — a starting line. Pick two behaviours, four weeks, get them off Emerging."};
+}
+function pillarScore(p){
+  const vals = p.comps.map((_,ci)=>state.scores[`${p.key}:${ci}`]).filter(Boolean).map(t=>TIER_VALUE[t]);
+  return vals.length ? vals.reduce((a,b)=>a+b,0)/vals.length : null;
+}
+function compositeRaw(){
+  const ps = DATA.map(pillarScore).filter(v=>v!==null);
+  return ps.length ? ps.reduce((a,b)=>a+b,0)/ps.length : null;
+}
+
+function render(){
+  const scored = Object.keys(state.scores).length;
+  document.getElementById('progress').textContent = `${scored} / ${TOTAL_COMPS}`;
+
+  // pillar ratings
+  DATA.forEach(p=>{
+    const s = pillarScore(p);
+    const el = document.getElementById(`ps-${p.key}`);
+    if(s===null){ el.textContent='—'; el.style.color='var(--muted-dim)'; }
+    else { el.textContent=s.toFixed(1); el.style.color=bandColor(s); }
+  });
+
+  const raw = compositeRaw();
+  const mult = state.consistency ? CONS_MULT[state.consistency] : 1;
+  const adj = raw===null ? null : raw*mult;
+
+  const badge=document.getElementById('badge'), verdict=document.getElementById('verdict');
+  if(adj===null){ badge.textContent='—'; badge.style.color='var(--muted-dim)'; verdict.textContent='Start profiling below'; verdict.style.color='var(--chalk)'; }
+  else { badge.textContent=adj.toFixed(1); badge.style.color=bandColor(adj); const v=bandVerdict(adj); verdict.textContent=v.head; verdict.style.color=bandColor(adj); }
+
+  const big=document.getElementById('vpBig');
+  if(adj===null){
+    big.textContent='—'; big.style.color='var(--muted-dim)';
+    document.getElementById('vHead').textContent='Profile the behaviours to see your rating';
+    document.getElementById('vHead').style.color='var(--chalk)';
+    document.getElementById('vSub').textContent='Pillar scores roll up live. Consistency adjusts the final number.';
+  } else {
+    big.textContent=adj.toFixed(1); big.style.color=bandColor(adj);
+    const v=bandVerdict(adj);
+    document.getElementById('vHead').textContent=v.head;
+    document.getElementById('vHead').style.color=bandColor(adj);
+    let sub=`${scored} of ${TOTAL_COMPS} behaviours scored. `+v.sub;
+    if(state.consistency && state.consistency!=='high') sub+=` Consistency "${CONS_LABEL[state.consistency]}" pulls your raw ${raw.toFixed(1)} down to ${adj.toFixed(1)} — inconsistency taxes every behaviour at once.`;
+    else if(state.consistency==='high') sub+=` Consistency "every time" — no penalty.`;
+    document.getElementById('vSub').textContent=sub;
+  }
+
+  // component-level drift + standard
+  const all=[];
+  DATA.forEach(p=>p.comps.forEach((c,ci)=>{
+    const t=state.scores[`${p.key}:${ci}`];
+    if(t) all.push({pillar:p.name, comp:c.name, tier:t, val:TIER_VALUE[t]});
+  }));
+  const drift = all.filter(x=>x.tier==='emerging');
+  const everydayLow = all.filter(x=>x.tier==='everyday');
+  const standard = all.filter(x=>x.tier==='elite');
+
+  // drift: show emerging first; if none, show everyday (reactive) ones as the soft drift
+  let driftShow = drift.length ? drift : everydayLow;
+  let driftEmpty = all.length ? "Nothing at Emerging — and no Everyday behaviours either. That's Elite across the board." : "Nothing scored yet.";
+  fillGroup('grpDrift', driftShow.map(x=>({label:x.comp, sub:x.pillar, cls:'drift'})), driftEmpty);
+  fillGroup('grpStandard', standard.map(x=>({label:x.comp, sub:x.pillar, cls:'standard'})), all.length?"Nothing at Elite yet — that's the target, not a failing.":"Nothing at Elite yet.");
+
+  if(document.getElementById('debrief').classList.contains('show')) renderDebrief(false);
+}
+
+function fillGroup(id, items, emptyMsg){
+  const el=document.getElementById(id);
+  if(!items.length){ el.innerHTML=`<span class="vp-empty">${emptyMsg}</span>`; return; }
+  el.innerHTML=items.map(i=>`<span class="chip ${i.cls}">${i.label} <span class="ct">· ${i.sub}</span></span>`).join('');
+}
+
+// DEBRIEF + ACTION PLAN
+function renderDebrief(scroll){
+  const raw=compositeRaw();
+  if(raw===null){ if(scroll) toast('Score some behaviours first'); return; }
+  const mult=state.consistency?CONS_MULT[state.consistency]:1;
+  const adj=raw*mult;
+  const v=bandVerdict(adj);
+
+  const items=[];
+  DATA.forEach(p=>p.comps.forEach((c,ci)=>{
+    const t=state.scores[`${p.key}:${ci}`];
+    if(t) items.push({pillar:p.name, comp:c.name, tier:t, val:TIER_VALUE[t], fix:(FIXES[`${p.key}:${ci}`]||{})[t]});
+  }));
+  const weak=items.filter(x=>x.tier!=='elite').sort((a,b)=>a.val-b.val);
+  const elite=items.filter(x=>x.tier==='elite');
+  const emergingCount=items.filter(x=>x.tier==='emerging').length;
+  const weakPillars=[...new Set(weak.map(x=>x.pillar))];
+
+  // OVERVIEW
+  let ov=`<p><b style="color:${bandColor(adj)}">${adj.toFixed(1)} / 10 — ${v.head}.</b> ${v.sub} `;
+  if(weak.length===0){
+    ov+=`Every behaviour you scored is at Elite. The job now is protection, not repair — this level erodes quietest, so guard it.`;
+  } else {
+    if(weakPillars.length>=3){
+      ov+=`Your soft spots are spread across ${weakPillars.length} pillars — that's the signature of a coast, not one broken thing. The fix isn't a long list; it's a few changes that lift several behaviours at once.`;
+    } else {
+      ov+=`The drag is concentrated in ${weakPillars.join(' and ')} — that focus is good news, because it tells you exactly where the work goes.`;
+    }
+    if(emergingCount){ ov+=` ${emergingCount===1?'One behaviour is':emergingCount+' behaviours are'} sitting at Emerging — ${emergingCount===1?'it comes':'they come'} first.`; }
+  }
+  if(state.consistency==='low'){
+    ov+=` And consistency is the multiplier dragging the whole thing down: even strong behaviours don't count if they only show up when you feel like it. That's the first thing to fix, because it lifts everything at once.`;
+  } else if(state.consistency==='mid'){
+    ov+=` Consistency at "most days" is quietly taxing the score — turning effort into habit is the next level up.`;
+  }
+  ov+=`</p>`;
+
+  // STEPS
+  const focus=weak.slice(0,4);
+  let steps='';
+  focus.forEach((x,i)=>{
+    steps+=`<div class="db-step"><div class="num">${i===0?'▶':i+1}</div><div class="body">
+      <div class="s-head">${x.comp} <span class="s-tier ${x.tier}">${x.tier}</span></div>
+      <div class="s-pillar">${x.pillar}${i===0?' · start here':''}</div>
+      <div class="s-fix">${x.fix||''}</div></div></div>`;
+  });
+
+  // PROTECT
+  let protect='';
+  if(elite.length){
+    const prot=elite.slice(0,4).map(x=>`${x.comp} (${x.pillar})`).join(', ');
+    protect=`<div class="db-protect"><div class="d-h2">Protect — already Elite</div><p>${prot}. Don't let these slide while you fix the rest — quietly losing your strengths is how coasting spreads.</p></div>`;
+  }
+
+  const scored=Object.keys(state.scores).length;
+  const note = scored<TOTAL_COMPS ? `<p class="db-note">Built from ${scored} of ${TOTAL_COMPS} behaviours. Score the rest for the full picture, then save the check.</p>` : `<p class="db-note">Full check — all ${TOTAL_COMPS} behaviours scored. Save it to track movement next time.</p>`;
+
+  // RECONCILIATION — last month's plan vs this month's score + what you actually did
+  let recon='';
+  const data=loadData();
+  const last=data.checks[data.checks.length-1];
+  if(last && last.plan && last.plan.length){
+    const rows=last.plan.map(it=>{
+      const did=pendingAdherence[it.id]; // done | partly | no | undefined
+      const nowTier=state.scores[it.id];
+      if(!nowTier) return `<div class="rec-row pending"><span class="rec-comp">${it.comp}</span><span class="rec-msg">Re-score this behaviour to reconcile it.</span></div>`;
+      const moved = TIER_VALUE[nowTier] - TIER_VALUE[it.tier];
+      let cls,msg;
+      if(did==='no'){
+        if(moved>0.1){ cls='flag'; msg=`Scored up to ${nowTier}, but you marked the action not done. Is that real progress, or a generous score? Verify before you bank it.`; }
+        else { cls='honest'; msg=`Not done, and it hasn't moved. Honest — the play's still sitting there. Run it this month.`; }
+      } else if(did==='partly'){
+        if(moved>0.1){ cls='earned'; msg=`Partly done, and it moved to ${nowTier}. Real but fragile — finish the job to lock it.`; }
+        else { cls='honest'; msg=`Partly done, no movement yet. Half-measures rarely shift a behaviour — commit to it fully.`; }
+      } else if(did==='done'){
+        if(moved>0.1){ cls='earned'; msg=`Done, and it moved to ${nowTier}. Earned. This is exactly how it's meant to work.`; }
+        else { cls='patience'; msg=`Done, but no movement yet. Behaviour change lags — keep running it, don't abandon it.`; }
+      } else {
+        cls='pending'; msg=`Mark whether you did this in the plan review above to reconcile it.`;
+      }
+      return `<div class="rec-row ${cls}"><span class="rec-comp">${it.comp}</span><span class="rec-msg">${msg}</span></div>`;
+    }).join('');
+    const ftNow = followThroughPct(pendingAdherence, last.plan);
+    const ftLine = ftNow!==null ? `<span class="rec-ft">Follow-through this cycle: <b>${ftNow}%</b></span>` : '';
+    recon=`<div class="db-recon"><div class="d-h2">Last plan — did you run it? ${ftLine}</div>${rows}</div>`;
+  }
+
+  document.getElementById('debriefBody').innerHTML =
+    recon +
+    `<div class="db-overview">${ov}</div>` +
+    (focus.length ? `<div class="db-steps-h">Focus — this block</div>${steps}` : `<p class="vp-empty">Nothing to action — you're Elite across everything scored.</p>`) +
+    protect + note;
+
+  const panel=document.getElementById('debrief');
+  panel.classList.add('show');
+  if(scroll) panel.scrollIntoView({behavior:'smooth', block:'start'});
+}
+document.getElementById('debriefBtn').addEventListener('click', ()=>renderDebrief(true));
+
+// ---------- PERSISTENCE (localStorage + in-memory fallback) ----------
+const STORE_KEY='coach-avatar:data';
+let memStore=null; // fallback if localStorage unavailable (e.g. preview sandbox)
+function toast(m){ const t=document.getElementById('toast'); t.textContent=m; t.classList.add('show'); setTimeout(()=>t.classList.remove('show'),2800); }
+
+function loadData(){
+  if(memStore) return memStore;
+  try{ const raw=localStorage.getItem(STORE_KEY); return raw?JSON.parse(raw):{checks:[]}; }
+  catch(e){ return memStore||{checks:[]}; }
+}
+function saveData(data){
+  memStore=data;
+  try{ localStorage.setItem(STORE_KEY, JSON.stringify(data)); return true; }
+  catch(e){ return false; } // held in memStore for the session at least
+}
+
+// working ticks for the currently-active (outstanding) plan
+let pendingAdherence={};
+
+const MONTH_LABEL='monthly';
+function addMonth(iso){ const d=new Date(iso); d.setMonth(d.getMonth()+1); return d; }
+function fmtDate(d){ return new Date(d).toLocaleDateString(undefined,{day:'numeric',month:'short',year:'numeric'}); }
+function daysBetween(a,b){ return Math.round((new Date(b)-new Date(a))/86400000); }
+
+// build the action plan array from current scores (mirrors the debrief focus list)
+function currentPlan(){
+  const items=[];
+  DATA.forEach(p=>p.comps.forEach((c,ci)=>{
+    const t=state.scores[`${p.key}:${ci}`];
+    if(t) items.push({id:`${p.key}:${ci}`, pillar:p.name, comp:c.name, tier:t, val:TIER_VALUE[t], fix:(FIXES[`${p.key}:${ci}`]||{})[t]});
+  }));
+  return items.filter(x=>x.tier!=='elite').sort((a,b)=>a.val-b.val).slice(0,4)
+    .map(x=>({id:x.id, comp:x.comp, pillar:x.pillar, tier:x.tier, fix:x.fix}));
+}
+
+function followThroughPct(adherence, plan){
+  if(!plan||!plan.length) return null;
+  const w={done:1, partly:0.5, no:0};
+  let sum=0,n=0;
+  plan.forEach(it=>{ const s=adherence[it.id]; if(s){ sum+=w[s]; } n++; });
+  return Math.round((sum/n)*100);
+}
+
+// ---------- SAVE / COMPLETE CHECK ----------
+document.getElementById('saveBtn').addEventListener('click', ()=>{
+  const raw=compositeRaw();
+  if(raw===null){ toast('Score at least one behaviour first'); return; }
+  const data=loadData();
+  const last=data.checks[data.checks.length-1];
+  // if there is an outstanding plan, require it to be reviewed
+  if(last && last.plan && last.plan.length && (last.planAdherence===null || last.planAdherence===undefined)){
+    const reviewed=last.plan.every(it=>pendingAdherence[it.id]);
+    if(!reviewed){ toast('Tick last plan: what you did vs didn\u2019t'); document.getElementById('activePlan').scrollIntoView({behavior:'smooth'}); return; }
+    last.planAdherence={...pendingAdherence};
+    last.followThrough=followThroughPct(last.planAdherence, last.plan);
+  }
+  const mult=state.consistency?CONS_MULT[state.consistency]:1;
+  const adj=raw*mult;
+  const now=new Date().toISOString();
+  data.checks.push({
+    date:now, rating:+adj.toFixed(1), raw:+raw.toFixed(1),
+    scores:{...state.scores}, consistency:state.consistency,
+    count:Object.keys(state.scores).length,
+    plan:currentPlan(), planAdherence:null, followThrough:null,
+    dueNext:addMonth(now).toISOString()
+  });
+  const ok=saveData(data);
+  pendingAdherence={};
+  toast(ok ? 'Check saved \u2014 '+adj.toFixed(1) : 'Saved for this session (storage blocked here)');
+  refreshHistory();
+});
+
+document.getElementById('resetBtn').addEventListener('click', ()=>{
+  state.scores={}; state.consistency=null;
+  document.querySelectorAll('.tier.selected,.cons.selected').forEach(b=>b.classList.remove('selected'));
+  document.querySelectorAll('.comp-gap').forEach(g=>{g.textContent='Not scored';g.style.color='var(--muted-dim)';});
+  document.getElementById('debrief').classList.remove('show');
+  render();
+});
+
+// ---------- BACKUP / RESTORE ----------
+document.getElementById('exportBtn').addEventListener('click', ()=>{
+  const data=loadData();
+  if(!data.checks.length){ toast('No checks to back up yet'); return; }
+  const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement('a');
+  a.href=url; a.download='coach-avatar-backup-'+new Date().toISOString().slice(0,10)+'.json';
+  document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(url);
+  toast('Backup downloaded');
+});
+document.getElementById('importBtn').addEventListener('click', ()=>document.getElementById('importFile').click());
+document.getElementById('importFile').addEventListener('change', e=>{
+  const f=e.target.files[0]; if(!f) return;
+  const r=new FileReader();
+  r.onload=()=>{ try{ const d=JSON.parse(r.result); if(!d.checks) throw 0; saveData(d); pendingAdherence={}; refreshHistory(); toast('Backup restored'); }catch(_){ toast('That file didn\u2019t look right'); } };
+  r.readAsText(f); e.target.value='';
+});
+
+// ---------- ACTIVE PLAN REVIEW + HISTORY ----------
+function refreshHistory(){
+  renderActivePlan();
+  renderDueStatus();
+  renderSnapshots();
+  if(document.getElementById('debrief').classList.contains('show')) renderDebrief(false);
+}
+
+function renderActivePlan(){
+  const wrap=document.getElementById('activePlan');
+  const data=loadData();
+  const last=data.checks[data.checks.length-1];
+  const open = last && last.plan && last.plan.length && (last.planAdherence===null||last.planAdherence===undefined);
+  if(!open){ wrap.style.display='none'; return; }
+  wrap.style.display='block';
+  document.getElementById('activePlanDate').textContent='Set '+fmtDate(last.date);
+  const body=document.getElementById('activePlanBody');
+  body.innerHTML=last.plan.map(it=>{
+    const sel=pendingAdherence[it.id]||'';
+    return `<div class="ap-item">
+      <div class="ap-text"><div class="ap-comp">${it.comp} <span class="ap-pillar">${it.pillar}</span></div><div class="ap-fix">${it.fix||''}</div></div>
+      <div class="ap-opts">
+        ${[['done','Did it'],['partly','Partly'],['no','Didn\u2019t']].map(o=>
+          `<button class="ap-btn ${sel===o[0]?'sel '+o[0]:''}" data-ap="${it.id}" data-val="${o[0]}">${o[1]}</button>`).join('')}
+      </div></div>`;
+  }).join('');
+  body.querySelectorAll('.ap-btn').forEach(b=>b.addEventListener('click',()=>{
+    pendingAdherence[b.dataset.ap]=b.dataset.val;
+    renderActivePlan();
+  }));
+}
+
+function renderDueStatus(){
+  const el=document.getElementById('dueStatus');
+  const data=loadData();
+  if(!data.checks.length){ el.style.display='none'; return; }
+  const last=data.checks[data.checks.length-1];
+  const due=last.dueNext||addMonth(last.date).toISOString();
+  const today=new Date().toISOString();
+  const diff=daysBetween(today,due);
+  el.style.display='block';
+  if(diff>1){ el.className='due-status ok'; el.textContent=`Next check due ${fmtDate(due)} — in ${diff} days.`; }
+  else if(diff>=0){ el.className='due-status soon'; el.textContent=`Next check due ${diff===0?'today':'tomorrow'} (${fmtDate(due)}).`; }
+  else { el.className='due-status over'; el.textContent=`Check overdue by ${Math.abs(diff)} day${Math.abs(diff)===1?'':'s'} — it matters most when you least feel like it.`; }
+}
+
+function renderSnapshots(){
+  const wrap=document.getElementById('snapWrap'), list=document.getElementById('snapList');
+  const data=loadData();
+  const items=[...data.checks].reverse();
+  if(!items.length){ wrap.style.display='none'; return; }
+  wrap.style.display='block';
+  list.innerHTML=items.slice(0,12).map((it,idx)=>{
+    const prev=items[idx+1]; let delta='',cls='flat';
+    if(prev){ const d=it.rating-prev.rating; if(d>0.05){cls='up';delta='\u25B2 +'+d.toFixed(1);} else if(d<-0.05){cls='down';delta='\u25BC '+d.toFixed(1);} else {cls='flat';delta='\u2014 flat';} }
+    else { delta='baseline'; }
+    const ft = (it.followThrough!==null&&it.followThrough!==undefined) ? ` · plan ${it.followThrough}%` : '';
+    return `<div class="snap-row"><span class="snap-rating" style="color:${bandColor(it.rating)}">${it.rating.toFixed(1)}</span><span class="snap-date">${fmtDate(it.date)} · ${it.count}/${TOTAL_COMPS}${ft}</span><span class="snap-delta ${cls}">${delta}</span></div>`;
+  }).join('');
+}
+
+render();
+refreshHistory();
+</script>
+</body>
+</html>
